@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汕头大学理学院研究生会</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(26, 82, 118, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(52, 152, 219, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 70%, rgba(52, 152, 219, 0.03) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2439 0%, #1a5276 50%, #2471a3 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(26, 82, 118, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a5276;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f2439 0%, #1a5276 40%, #2471a3 70%, #2980b9 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                linear-gradient(135deg, rgba(15, 36, 57, 0.85) 0%, rgba(26, 82, 118, 0.8) 50%, rgba(36, 113, 163, 0.75) 100%),
+                url('https://mediabluk.cnr.cn/img/cnr/CNRCDP/2021/1203/6b9b39f8093db163852691244876226710.jpg?auth=0d05d4de7ec6cd56ba5b86cfb5812585') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(52, 152, 219, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 50px 50px;
+            animation: heroPattern 60s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes heroPattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.02),
+                0 10px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a5276, #3498db, #1a5276);
+            opacity: 0.8;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: #1a5276;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 2;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4eef7 100%);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+
+        .mission-box h3 {
+            color: #1a5276;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .mission-box p {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            color: #3498db;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 3px solid #3498db;
+        }
+
+        .timeline-content h4 {
+            color: #1a5276;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .leader-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(52, 152, 219, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leader-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a5276, #3498db, #1a5276);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .leader-card:hover {
+            border-color: rgba(52, 152, 219, 0.3);
+            box-shadow: 0 20px 40px rgba(26, 82, 118, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .leader-card:hover::before {
+            opacity: 1;
+        }
+
+        .leader-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1a5276 0%, #3498db 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .leader-card h3 {
+            color: #1a5276;
+            margin-bottom: 3px;
+            font-size: 1rem;
+        }
+
+        .leader-position {
+            color: #3498db;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .leader-desc {
+            color: #666;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            display: none;
+        }
+
+        .committee-section {
+            margin-top: 20px;
+        }
+
+        .committee-title {
+            font-size: 1rem;
+            color: #1a5276;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .member-tag {
+            background: #e8f4f8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: #1a5276;
+            font-size: 0.85rem;
+            border: 1px solid #d4eef7;
+        }
+
+        .advisor-section {
+            background: linear-gradient(145deg, #fff8e7 0%, #fffbf0 100%);
+            padding: 35px;
+            border-radius: 16px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 2px solid rgba(243, 156, 18, 0.2);
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advisor-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f39c12, #f1c40f, #f39c12);
+        }
+
+        .advisor-avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+        }
+
+        .advisor-info h4 {
+            color: #1a5276;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .advisor-info p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .activity-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(52, 152, 219, 0.08);
+        }
+
+        .activity-card:hover {
+            box-shadow: 0 25px 50px rgba(26, 82, 118, 0.18);
+            transform: translateY(-8px);
+            border-color: rgba(52, 152, 219, 0.2);
+        }
+
+        .activity-header {
+            background: linear-gradient(135deg, #0f2439 0%, #1a5276 50%, #2471a3 100%);
+            color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .activity-header h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .activity-body {
+            padding: 20px;
+        }
+
+        .activity-body p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .activity-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .activity-tag {
+            background: #e8f4f8;
+            color: #3498db;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .structure-item {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(52, 152, 219, 0.08);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .structure-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a5276, #3498db, #1a5276);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .structure-item:hover {
+            border-color: rgba(52, 152, 219, 0.3);
+            box-shadow: 0 20px 40px rgba(26, 82, 118, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .structure-item:hover::before {
+            opacity: 1;
+        }
+
+        .structure-item:hover .structure-icon {
+            background: linear-gradient(135deg, #1a5276 0%, #3498db 100%);
+            color: white;
+        }
+
+        .structure-icon {
+            width: 65px;
+            height: 65px;
+            background: #e8f4f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .structure-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #1a5276;
+        }
+
+        .structure-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: linear-gradient(135deg, #1a5276 0%, #3498db 100%);
+            color: white;
+        }
+
+        .contact-card:hover .contact-icon {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .contact-card:hover .contact-label,
+        .contact-card:hover .contact-value {
+            color: white;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+        }
+
+        .contact-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .contact-value {
+            color: #1a5276;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0f2439 0%, #1a5276 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .footer p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s;
+        }
+
+        .scroll-top:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        .edit-mode-btn {
+            position: fixed;
+            top: 80px;
+            right: 25px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .edit-mode-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .edit-mode-btn.active {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .edit-mode-btn.active:hover {
+            background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        [contenteditable="true"] {
+            outline: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .edit-mode [contenteditable="true"]:hover {
+            outline: 2px dashed #3498db;
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .edit-mode [contenteditable="true"]:focus {
+            outline: 2px solid #3498db;
+            background: rgba(52, 152, 219, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .structure-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 25px;
+            }
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%) !important;
+                -webkit-background-clip: text !important;
+                background: white !important;
+            }
+
+            body::before {
+                display: block !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                background:
+                    radial-gradient(ellipse at 20% 20%, rgba(26, 82, 118, 0.05) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 80%, rgba(52, 152, 219, 0.05) 0%, transparent 50%),
+                    radial-gradient(ellipse at 40% 70%, rgba(52, 152, 219, 0.03) 0%, transparent 40%) !important;
+                pointer-events: none !important;
+                z-index: 0 !important;
+            }
+
+            .header {
+                position: sticky !important;
+                top: 0 !important;
+                background: linear-gradient(135deg, #0f2439 0%, #1a5276 50%, #2471a3 100%) !important;
+                box-shadow: 0 4px 20px rgba(26, 82, 118, 0.3) !important;
+            }
+
+            .nav,
+            .edit-mode-btn {
+                display: flex !important;
+            }
+
+            .hero {
+                min-height: 450px !important;
+                background: linear-gradient(135deg, #0f2439 0%, #1a5276 40%, #2471a3 70%, #2980b9 100%) !important;
+            }
+
+            .hero-bg {
+                opacity: 1 !important;
+            }
+
+            .hero::before {
+                display: block !important;
+                background:
+                    radial-gradient(ellipse at 20% 80%, rgba(52, 152, 219, 0.15) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 50%) !important;
+            }
+
+            .hero::after {
+                display: block !important;
+            }
+
+            .section {
+                background: rgba(255, 255, 255, 0.95) !important;
+                box-shadow: 0 10px 40px rgba(26, 82, 118, 0.12) !important;
+                margin: 30px auto !important;
+                max-width: 1200px !important;
+                border-radius: 16px !important;
+            }
+
+            .section h2 {
+                background: linear-gradient(135deg, #1a5276 0%, #2471a3 100%) !important;
+                color: white !important;
+                padding: 18px 25px !important;
+                border-radius: 16px 16px 0 0 !important;
+                margin: -20px -20px 20px -20px !important;
+            }
+
+            .card,
+            .activity-card,
+            .structure-item,
+            .leader-card,
+            .advisor-section {
+                background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
+                border: 1px solid rgba(52, 152, 219, 0.08) !important;
+                box-shadow: 0 10px 40px rgba(26, 82, 118, 0.1) !important;
+                border-radius: 16px !important;
+            }
+
+            .activity-card:hover,
+            .structure-item:hover {
+                transform: none !important;
+                box-shadow: 0 10px 40px rgba(26, 82, 118, 0.1) !important;
+            }
+
+            .footer {
+                background: linear-gradient(135deg, #0f2439 0%, #1a5276 50%, #2471a3 100%) !important;
+                color: white !important;
+            }
+
+            .activities-grid,
+            .structure-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .contact-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">研</div>
+                <h1>汕头大学理学院研究生会</h1>
+            </div>
+            <nav class="nav">
+                <a onclick="scrollToSection('home')">首页</a>
+                <a onclick="scrollToSection('about')">关于我们</a>
+                <a onclick="scrollToSection('leadership')">组织架构</a>
+                <a onclick="scrollToSection('activities')">品牌活动</a>
+                <a onclick="scrollToSection('contact')">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-badge">🎓 广东省研究生教育创新计划</span>
+            <h2>汕头大学理学院研究生会</h2>
+            <p>全心全意为同学服务，服务研究生成长成才，推动学院与学校高质量发展，为青年学子的学术追求和职业发展注入青春动能。</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section" id="about">
+            <h2 class="section-title">
+                <span class="icon">🏛️</span>
+                关于我们
+            </h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>汕头大学理学院研究生会是在学院党委领导下，在团委指导下的研究生自我教育、自我管理、自我服务的学生组织。</p>
+                    <br>
+                    <p>研究生会始终坚持以习近平新时代中国特色社会主义思想为指导，遵循和贯彻党的教育方针，以全心全意服务同学为根本宗旨，发挥学校联系广大同学的桥梁和纽带作用。</p>
+                    <br>
+                    <p>研究生会组织研究生开展学术交流、社会实践、文化体育等活动，促进研究生全面成长成才，为学院与学校高质量发展贡献青春力量。</p>
+                </div>
+                <div class="mission-box">
+                    <h3>服务宗旨</h3>
+                    <p>全心全意为同学服务</p>
+                    <br>
+                    <h3>组织定位</h3>
+                    <p>学校联系广大同学的桥梁和纽带</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="timeline">
+            <h2 class="section-title">
+                <span class="icon">📅</span>
+                发展历程
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2025年10月</div>
+                    <div class="timeline-content">
+                        <h4>第三次研究生代表大会</h4>
+                        <p>理学院第三次研究生代表大会在桑浦山校区讲堂六举行，选举产生第三届研究生会主席团，谢松浥、刘孝祥、王天华当选主席团成员，李承霖、何嘉怡、彭林风当选委员会成员。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2024年10月</div>
+                    <div class="timeline-content">
+                        <h4>第二届研究生会成立大会</h4>
+                        <p>理学院第二十五届学生会暨第二届研究生会成立大会召开，新一届研究生会成员正式上任，仵武汉当选主席团代表。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年10月</div>
+                    <div class="timeline-content">
+                        <h4>第一次研究生代表大会</h4>
+                        <p>理学院研究生会换届大会暨第一次研究生代表大会召开，选举产生第一届研究生会委员会和主席团。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="leadership">
+            <h2 class="section-title">
+                <span class="icon">👥</span>
+                第三届研究生会
+            </h2>
+
+            <div class="advisor-section">
+                <div class="advisor-avatar">👩‍🏫</div>
+                <div class="advisor-info">
+                    <h4>指导老师：丁源</h4>
+                    <p>理学院团委老师，负责研究生会日常指导工作</p>
+                </div>
+            </div>
+
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h3>谢松浥</h3>
+                    <p class="leader-position">主席团成员</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h3>刘孝祥</h3>
+                    <p class="leader-position">主席团成员</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h3>王天华</h3>
+                    <p class="leader-position">主席团成员</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">⚙️</span>
+                组织架构
+            </h2>
+            <div class="structure-grid">
+                <div class="structure-item">
+                    <div class="structure-icon"></div>
+                    <h4>学术部</h4>
+                    <p>负责学术交流活动组织，举办学术论坛和讲座，营造浓厚学术氛围</p>
+                </div>
+                <div class="structure-item">
+                    <div class="structure-icon">📷</div>
+                    <h4>媒体部</h4>
+                    <p>负责宣传推广工作，制作图文内容，运营新媒体平台</p>
+                </div>
+                <div class="structure-item">
+                    <div class="structure-icon">🛡️</div>
+                    <h4>权益部</h4>
+                    <p>维护研究生合法权益，反映同学意见和需求，搭建沟通桥梁</p>
+                </div>
+                <div class="structure-item">
+                    <div class="structure-icon">📋</div>
+                    <h4>办公室</h4>
+                    <p>负责日常事务管理，协调各部门工作，整理文书档案</p>
+                </div>
+                <div class="structure-item">
+                    <div class="structure-icon">👥</div>
+                    <h4>委员会</h4>
+                    <p>负责沟通协调，收集反映研究生意见与需求</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="activities">
+            <h2 class="section-title">
+                <span class="icon">🌟</span>
+                品牌活动
+            </h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🔬</div>
+                        <h4>研究生学术论坛</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>定期举办研究生学术论坛，邀请国内外知名学者专家作学术报告，为研究生搭建学术交流平台，展示最新研究成果，激发科研创新热情。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">学术交流</span>
+                            <span class="activity-tag">校际合作</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🌊</div>
+                        <h4>海洋科学分论坛</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>2025年广东省研究生学术论坛——海洋天然产物化学分论坛在汕头大学举办，11所高校和科研院所的专家学者、研究生代表共70余人参加。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">省级项目</span>
+                            <span class="activity-tag">海洋科学</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🎓</div>
+                        <h4>朋辈支持计划</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>开展"研本同行·学途共进"等朋辈互助活动，通过精神引领、经验共享、工具赋能等模块，探索学术成长与心理建设的"双轨并行"路径。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">朋辈教育</span>
+                            <span class="activity-tag">经验分享</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">�</div>
+                        <h4>职业引航系列</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>举办"职业引航"升学分享会，邀请优秀毕业生分享考研、申研经验，调动学生升学积极性，树立正确的学业规划观念。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">职业规划</span>
+                            <span class="activity-tag">升学指导</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🌐</div>
+                        <h4>校际交流合作</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>与南方科技大学、深圳理工大学、深圳大学等高校开展学生工作深度交流，探索协同发展新路径，深化互学互鉴。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">校际交流</span>
+                            <span class="activity-tag">资源共享</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">✍️</div>
+                        <h4>权益维护</h4>
+                    </div>
+                    <div class="activity-body">
+                        <p>收集和反映研究生同学的意见和需求，维护研究生合法权益，搭建学院与研究生之间的沟通桥梁，推动问题解决。</p>
+                        <div class="activity-tags">
+                            <span class="activity-tag">权益服务</span>
+                            <span class="activity-tag">沟通桥梁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="work">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                工作成效
+            </h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3 style="color: #1a5276; margin-bottom: 15px;">学术交流成果</h3>
+                    <p style="margin-bottom: 20px;">主办或承办多场省级研究生学术论坛，邀请国内外知名学者专家作学术报告，为研究生搭建高质量学术交流平台。</p>
+
+                    <h3 style="color: #1a5276; margin-bottom: 15px;">校际合作拓展</h3>
+                    <p style="margin-bottom: 20px;">组织赴南方科技大学、深圳理工大学、深圳大学等高校开展学生工作深度交流，探索协同发展新路径，深化互学互鉴。</p>
+
+                    <h3 style="color: #1a5276; margin-bottom: 15px;">组织建设</h3>
+                    <p>规范会议机制，联动院内学生组织整合资源，建立完善的组织架构和工作制度，提升研会凝聚力。</p>
+                </div>
+                <div class="mission-box">
+                    <h3>未来展望</h3>
+                    <p style="margin-top: 15px;">拓展服务维度</p>
+                    <p style="margin-top: 10px;">健全长效机制</p>
+                    <p style="margin-top: 10px;">强化资源联动</p>
+                    <br>
+                    <p style="font-style: italic; color: #888;">"走进学生、倾听学生、服务学生"</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <h2 class="section-title">
+                <span class="icon">📞</span>
+                联系我们
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">🏫</div>
+                    <div class="contact-label">主管单位</div>
+                    <div class="contact-value">汕头大学理学院</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-label">办公地点</div>
+                    <div class="contact-value">桑浦山校区</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">联系邮箱</div>
+                    <div class="contact-value">o_lxyb@stu.edu.cn</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 汕头大学理学院研究生会 | 全心全意为同学服务</p>
+    </footer>
+
+    <button class="edit-mode-btn" id="editModeBtn" onclick="toggleEditMode()">✏️ 编辑模式</button>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        let editMode = false;
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            const btn = document.getElementById('editModeBtn');
+            const body = document.body;
+
+            if (editMode) {
+                body.classList.add('edit-mode');
+                btn.classList.add('active');
+                btn.textContent = '✅ 完成编辑';
+                enableEditing();
+            } else {
+                body.classList.remove('edit-mode');
+                btn.classList.remove('active');
+                btn.textContent = '✏️ 编辑模式';
+                disableEditing();
+            }
+        }
+
+        function enableEditing() {
+            const editableElements = document.querySelectorAll('h1, h2, h3, h4, p, .leader-card h3, .leader-card p, .leader-desc, .leader-position, .mission-box h3, .mission-box p, .timeline-content h4, .timeline-content p, .activity-header h4, .activity-body p, .structure-item h4, .structure-item p, .about-text p, .contact-value, .advisor-info h4, .advisor-info p, .member-tag, .hero h2, .hero p, .about-text h3');
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', 'true');
+            });
+        }
+
+        function disableEditing() {
+            const editableElements = document.querySelectorAll('[contenteditable="true"]');
+            editableElements.forEach(el => {
+                el.removeAttribute('contenteditable');
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
